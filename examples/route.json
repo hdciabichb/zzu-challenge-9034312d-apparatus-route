@@ -1,0 +1,17 @@
+{
+  "title": "成像质量复核与归档",
+  "nodes": [
+    {"id":"start","label":"01  接收图像","note":"输入 · 原始帧","src":"notes.md B1"},
+    {"id":"focus","label":"02a  清晰度","note":"输出 · 判定 A","src":"notes.md B2"},
+    {"id":"scale","label":"02b  标尺","note":"输出 · 判定 B","src":"notes.md B2"},
+    {"id":"join","label":"03  汇总","note":"同时收齐 A、B","src":"notes.md B3"},
+    {"id":"done","label":"04  归档","shape":"milestone","note":"交付 · 复核表","src":"notes.md B3"}
+  ],
+  "edges": [
+    {"id":"left","from":"start","to":"focus","kind":"step","src":"notes.md B1–B2"},
+    {"id":"right","from":"start","to":"scale","kind":"step","src":"notes.md B1–B2"},
+    {"id":"a","from":"focus","to":"join","kind":"depends","label":"A","src":"notes.md B3"},
+    {"id":"b","from":"scale","to":"join","kind":"depends","label":"B","src":"notes.md B3"},
+    {"id":"save","from":"join","to":"done","kind":"step","src":"notes.md B3"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "循环回路与流量记录",
+  "width_mm": 180,
+  "nodes": [
+    {"id":"T","label":"储液罐","shape":"tank","src":"notes.md A1"},
+    {"id":"P","label":"循环泵","shape":"pump","src":"notes.md A1"},
+    {"id":"F","label":"流量计","note":"F1","src":"notes.md A1–A2"},
+    {"id":"R","label":"记录仪","src":"notes.md A2"}
+  ],
+  "edges": [
+    {"id":"feed","from":"T","to":"P","kind":"flow","label":"水","src":"notes.md A1"},
+    {"id":"line","from":"P","to":"F","kind":"flow","label":"IN","src":"notes.md A1"},
+    {"id":"loop","from":"F","to":"T","kind":"return","label":"OUT · 回水","src":"notes.md A1"},
+    {"id":"log","from":"F","to":"R","kind":"signal","label":"流量信号","src":"notes.md A2"}
+  ],
+  "uncertainties":["A2 未说明记录频率及接线端子。"]
+}
